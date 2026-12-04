@@ -1,7 +1,7 @@
 /* รายการยาแผนกทันตกรรม — ไฟล์นี้คือข้อมูลสำรอง (backup) ของรายการยา
    แก้ไขผ่านหน้า "ผู้ดูแล" ในโปรแกรม แล้วกด "ดาวน์โหลด cart-list.js" เพื่ออัปโหลดแทนไฟล์นี้บน GitHub */
 window.CART_LIST_FILE = {
-  "updated": "2026-12-04T07:43:00+07:00",
+  "updated": "2026-12-04T07:43:22Z",
   "drugs": [
     { "id": "amox250", "name": "Amoxicillin 250 mg", "unit": "แคปซูล", "pack": 20, "max": 5, "group": "capsule", "warn1": "รับประทานยาติดต่อกันทุกวันจนยาหมด", "warn2": "", "indication": "ยาปฏิชีวนะ ยาฆ่าเชื้อ", "active": true },
     { "id": "amox500", "name": "Amoxicillin 500 mg", "unit": "แคปซูล", "pack": 20, "max": 5, "group": "capsule", "warn1": "รับประทานยาติดต่อกันทุกวันจนยาหมด", "warn2": "", "indication": "ยาปฏิชีวนะ ยาฆ่าเชื้อ", "active": true },
