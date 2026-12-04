@@ -268,11 +268,13 @@ const GROUPS = {
     capsule_ac: { name: 'แคปซูล ก่อนอาหาร',     sec: 'solid',  dir: [`รับประทานครั้งละ${DOTS}แคปซูล`, `วันละ${DOTS}ครั้ง  ก่อนอาหาร`, TIMES], fixed: [] },
     syrup:      { name: 'ยาน้ำ',               sec: 'liquid', dir: [`รับประทานครั้งละ${DOTS}ซีซี`, `วันละ${DOTS}ครั้ง  ก่อน/หลังอาหาร`, TIMES], fixed: [] },
     syrup_ac:   { name: 'ยาน้ำ ก่อนอาหาร',      sec: 'liquid', dir: [`รับประทานครั้งละ${DOTS}ซีซี`, `วันละ${DOTS}ครั้ง  ก่อนอาหาร`, TIMES], fixed: [] },
-    dry_syrup:  { name: 'ยาผงแห้ง',             sec: 'liquid', dir: [`รับประทานครั้งละ${DOTS}ซีซี`, `วันละ${DOTS}ครั้ง  ก่อน/หลังอาหาร`, TIMES], fixed: ['ผสมน้ำสุกถึงขีดก่อนใช้ เขย่าขวดก่อนรินยาทุกครั้ง'] },
+    powder_mix: { name: 'ยาผง ผสมน้ำ',          sec: 'powder', dir: [`ผสมยา${DOTS}ซอง กับน้ำ 1 แก้ว`, `รับประทานทุก${DOTS}ชั่วโมง`, `เวลา${DOTS},${DOTS},${DOTS}`], fixed: [] },
+    powder_ors: { name: 'ยาผง จิบบ่อยๆ',        sec: 'powder', dir: ['จิบบ่อยๆ'], fixed: [] },
     injection:  { name: 'ยาฉีด',               sec: 'inject', dir: ['ยาใช้ฉีด', 'ใช้โดยแพทย์/ทันตแพทย์เท่านั้น'], fixed: [] },
     oral_paste: { name: 'ยาป้ายแผลในปาก',       sec: 'other',  dir: ['ป้ายแผลในปาก'], fixed: [] },
+    external:   { name: 'ยาภายนอก ห้ามรับประทาน', sec: 'external', dir: ['ยาภายนอก ห้ามรับประทาน'], fixed: [] },
 };
-const SECTIONS = [['solid', 'ยาเม็ด / แคปซูล'], ['liquid', 'ยาน้ำ / ยาผงแห้ง'], ['inject', 'ยาฉีด'], ['other', 'ยาป้ายแผลในปาก']];
+const SECTIONS = [['solid', 'ยาเม็ด / แคปซูล'], ['liquid', 'ยาน้ำ'], ['powder', 'ยาผง'], ['inject', 'ยาฉีด'], ['other', 'ยาป้ายแผลในปาก'], ['external', 'ยาภายนอก']];
 const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
 /* ── Storage (every access guarded: private windows can throw) ───────── */
