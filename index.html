@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =========================================================================
-  ระบบพิมพ์ฉลากยา แผนกทันตกรรม โรงพยาบาลสันกำแพง (Dental Label Printer)
+  ระบบพิมพ์ฉลากยาแผนกทันตกรรม/สต๊อกยา โรงพยาบาลสันกำแพง (Dental Label Printer)
   =========================================================================
   ออกแบบและพัฒนาโดย: ภญ.ธมลวรรณ จันทร์แก้ว (โรงพยาบาลสันกำแพง)
   ระบบนี้ถือเป็นทรัพย์สินทางปัญญาของผู้พัฒนา ห้ามคัดลอก ดัดแปลงหรือนำไปใช้โดยไม่ได้รับอนุญาต
@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ฉลากยา แผนกทันตกรรม</title>
+<title>ฉลากยาแผนกทันตกรรม/สต๊อกยา</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap">
 <style>
@@ -144,7 +144,7 @@ table.admin select { font-size: .85rem; padding: 3px 4px; }
 
 <div class="top-bar">
     <div class="brand">
-        <h1>ฉลากยา แผนกทันตกรรม</h1>
+        <h1>ฉลากยาแผนกทันตกรรม/สต๊อกยา</h1>
         <p class="byline">โรงพยาบาลสันกำแพง<span class="dot">·</span>โดย ภญ.ธมลวรรณ จันทร์แก้ว</p>
     </div>
     <button id="btn-print" class="primary" disabled>พิมพ์ฉลาก <span id="print-count"></span><span class="kbd">Ctrl+Enter</span></button>
@@ -173,7 +173,7 @@ table.admin select { font-size: .85rem; padding: 3px 4px; }
 </div>
 
 <footer class="page-foot">
-    <p class="foot-center">ระบบพิมพ์ฉลากยา แผนกทันตกรรม โรงพยาบาลสันกำแพง · ทำงานในเบราว์เซอร์ทั้งหมด ไม่เก็บข้อมูลผู้ป่วย</p>
+    <p class="foot-center">ระบบพิมพ์ฉลากยาแผนกทันตกรรม/สต๊อกยา โรงพยาบาลสันกำแพง · ทำงานในเบราว์เซอร์ทั้งหมด ไม่เก็บข้อมูลผู้ป่วย</p>
     <p class="foot-center foot-for">พัฒนาขึ้นเฉพาะสำหรับ แผนกทันตกรรม โรงพยาบาลสันกำแพง</p>
     <div class="foot-row">
         <p>Designed &amp; Developed by <span class="credit-name">ภญ.ธมลวรรณ จันทร์แก้ว</span>
@@ -268,9 +268,11 @@ const GROUPS = {
     capsule_ac: { name: 'แคปซูล ก่อนอาหาร',     sec: 'solid',  dir: [`รับประทานครั้งละ${DOTS}แคปซูล`, `วันละ${DOTS}ครั้ง  ก่อนอาหาร`, TIMES], fixed: [] },
     syrup:      { name: 'ยาน้ำ',               sec: 'liquid', dir: [`รับประทานครั้งละ${DOTS}ซีซี`, `วันละ${DOTS}ครั้ง  ก่อน/หลังอาหาร`, TIMES], fixed: [] },
     syrup_ac:   { name: 'ยาน้ำ ก่อนอาหาร',      sec: 'liquid', dir: [`รับประทานครั้งละ${DOTS}ซีซี`, `วันละ${DOTS}ครั้ง  ก่อนอาหาร`, TIMES], fixed: [] },
+    dry_syrup:  { name: 'ยาผงแห้ง',             sec: 'liquid', dir: [`รับประทานครั้งละ${DOTS}ซีซี`, `วันละ${DOTS}ครั้ง  ก่อน/หลังอาหาร`, TIMES], fixed: ['ผสมน้ำสุกถึงขีดก่อนใช้ เขย่าขวดก่อนรินยาทุกครั้ง'] },
+    injection:  { name: 'ยาฉีด',               sec: 'inject', dir: ['ยาใช้ฉีด', 'ใช้โดยแพทย์/ทันตแพทย์เท่านั้น'], fixed: [] },
     oral_paste: { name: 'ยาป้ายแผลในปาก',       sec: 'other',  dir: ['ป้ายแผลในปาก'], fixed: [] },
 };
-const SECTIONS = [['solid', 'ยาเม็ด / แคปซูล'], ['liquid', 'ยาน้ำ'], ['other', 'ยาป้ายแผลในปาก']];
+const SECTIONS = [['solid', 'ยาเม็ด / แคปซูล'], ['liquid', 'ยาน้ำ / ยาผงแห้ง'], ['inject', 'ยาฉีด'], ['other', 'ยาป้ายแผลในปาก']];
 const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
 /* ── Storage (every access guarded: private windows can throw) ───────── */
